@@ -1,0 +1,144 @@
+{
+  "tool": "auth-log-sentinel",
+  "source_file": "samples/auth.log",
+  "summary": {
+    "total_lines": 21,
+    "parsed_auth_events": 15,
+    "ignored_lines": 6,
+    "failed_logins": 10,
+    "successful_logins": 5,
+    "unique_source_ips": 6,
+    "unique_usernames": 4,
+    "incidents": 2,
+    "brute_force_incidents": 1,
+    "rapid_ip_switch_incidents": 1
+  },
+  "detection_settings": {
+    "brute_force_threshold": 5,
+    "brute_force_window_seconds": 300,
+    "rapid_ip_switch_window_seconds": 600
+  },
+  "incidents": [
+    {
+      "type": "rapid_ip_switch",
+      "severity": "medium",
+      "username": "keidran",
+      "source_ips": [
+        "192.168.1.20",
+        "198.51.100.23"
+      ],
+      "event_count": 2,
+      "first_seen": "2026-12-24 09:00:12",
+      "last_seen": "2026-12-24 09:05:40",
+      "evidence_line_numbers": [
+        5,
+        7
+      ],
+      "events": [
+        {
+          "timestamp": "2026-12-24 09:00:12",
+          "username": "keidran",
+          "source_ip": "192.168.1.20",
+          "result": "success",
+          "auth_method": "password",
+          "invalid_user": false,
+          "line_number": 5
+        },
+        {
+          "timestamp": "2026-12-24 09:05:40",
+          "username": "keidran",
+          "source_ip": "198.51.100.23",
+          "result": "success",
+          "auth_method": "publickey",
+          "invalid_user": false,
+          "line_number": 7
+        }
+      ]
+    },
+    {
+      "type": "brute_force",
+      "severity": "medium",
+      "username": "admin",
+      "source_ips": [
+        "203.0.113.45"
+      ],
+      "event_count": 7,
+      "first_seen": "2026-12-24 10:00:03",
+      "last_seen": "2026-12-24 10:04:10",
+      "evidence_line_numbers": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "events": [
+        {
+          "timestamp": "2026-12-24 10:00:03",
+          "username": "admin",
+          "source_ip": "203.0.113.45",
+          "result": "failed",
+          "auth_method": "password",
+          "invalid_user": true,
+          "line_number": 10
+        },
+        {
+          "timestamp": "2026-12-24 10:00:41",
+          "username": "admin",
+          "source_ip": "203.0.113.45",
+          "result": "failed",
+          "auth_method": "password",
+          "invalid_user": true,
+          "line_number": 11
+        },
+        {
+          "timestamp": "2026-12-24 10:01:19",
+          "username": "admin",
+          "source_ip": "203.0.113.45",
+          "result": "failed",
+          "auth_method": "password",
+          "invalid_user": true,
+          "line_number": 12
+        },
+        {
+          "timestamp": "2026-12-24 10:02:02",
+          "username": "admin",
+          "source_ip": "203.0.113.45",
+          "result": "failed",
+          "auth_method": "password",
+          "invalid_user": true,
+          "line_number": 13
+        },
+        {
+          "timestamp": "2026-12-24 10:02:47",
+          "username": "admin",
+          "source_ip": "203.0.113.45",
+          "result": "failed",
+          "auth_method": "password",
+          "invalid_user": true,
+          "line_number": 14
+        },
+        {
+          "timestamp": "2026-12-24 10:03:31",
+          "username": "admin",
+          "source_ip": "203.0.113.45",
+          "result": "failed",
+          "auth_method": "password",
+          "invalid_user": true,
+          "line_number": 15
+        },
+        {
+          "timestamp": "2026-12-24 10:04:10",
+          "username": "admin",
+          "source_ip": "203.0.113.45",
+          "result": "failed",
+          "auth_method": "password",
+          "invalid_user": true,
+          "line_number": 16
+        }
+      ]
+    }
+  ]
+}
